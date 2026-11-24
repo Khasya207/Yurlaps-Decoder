@@ -1,0 +1,82 @@
+name: Build YurLaps Decoder Native
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: false
+          cache: true
+          install: >-
+            mingw-w64-ucrt-x86_64-toolchain
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-zeromq
+            mingw-w64-ucrt-x86_64-cppzmq
+            mingw-w64-ucrt-x86_64-libusb
+            git
+            zip
+      - name: Build librtlsdr from the RTL-SDR Blog fork (V4 support)
+        shell: msys2 {0}
+        env:
+          # Pin this to a commit hash once you have tested a build on a real V4.
+          RTLSDR_BLOG_REF: master
+        run: |
+          set -eu
+          git clone https://github.com/rtlsdrblog/rtl-sdr-blog.git rtlsdr-blog-src
+          git -C rtlsdr-blog-src checkout "$RTLSDR_BLOG_REF"
+          git -C rtlsdr-blog-src log -1 --format='rtl-sdr-blog commit %H'
+          cmake -G Ninja -S rtlsdr-blog-src -B rtlsdr-blog-build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_FLAGS="-std=gnu11" \
+            -DCMAKE_INSTALL_PREFIX="$PWD/rtlsdr-blog-prefix" \
+            -DINSTALL_UDEV_RULES=OFF
+          cmake --build rtlsdr-blog-build
+          cmake --install rtlsdr-blog-build
+          ls -la rtlsdr-blog-prefix/bin rtlsdr-blog-prefix/lib rtlsdr-blog-prefix/include
+      - name: Configure
+        shell: msys2 {0}
+        run: |
+          set -eu
+          cmake -G Ninja -S decoder-native -B decoder-native/build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$PWD/rtlsdr-blog-prefix" \
+            -DYURLAPS_WITH_RTLSDR=ON \
+            -DYURLAPS_WITH_ZMQ=ON
+      - name: Build and test
+        shell: msys2 {0}
+        run: |
+          set -eu
+          cmake --build decoder-native/build
+          ctest --test-dir decoder-native/build --output-on-failure
+      - name: Package
+        shell: msys2 {0}
+        run: |
+          set -eu
+          mkdir -p decoder-out
+          cp decoder-native/build/YurLapsDecoder.exe decoder-out/
+          cp rtlsdr-blog-prefix/bin/librtlsdr*.dll decoder-out/
+          for dll in /ucrt64/bin/libusb-1.0*.dll \
+                     /ucrt64/bin/libzmq*.dll /ucrt64/bin/libsodium*.dll \
+                     /ucrt64/bin/libgcc_s_seh-1.dll /ucrt64/bin/libstdc++-6.dll \
+                     /ucrt64/bin/libwinpthread-1.dll /ucrt64/bin/libc++.dll; do
+            test -e "$dll" && cp "$dll" decoder-out/ || true
+          done
+          ls -la decoder-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YurLapsDecoder-native-windows-x64
+          path: decoder-out
+          if-no-files-found: error
