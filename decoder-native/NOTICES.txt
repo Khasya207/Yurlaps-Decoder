@@ -1,0 +1,16 @@
+YurLapsDecoder YLP-1 - third-party notices
+
+YurLapsDecoder source is part of the YurLaps project. The Windows package
+contains these third-party components, each under its own license:
+
+- librtlsdr, RTL-SDR Blog fork (V4 support): GPL-2.0-or-later
+  https://github.com/rtlsdrblog/rtl-sdr-blog
+- libusb: LGPL-2.1-or-later
+  https://libusb.info/
+- ZeroMQ/libzmq: MPL-2.0
+  https://zeromq.org/
+- MinGW-w64 runtime libraries: their respective GCC/runtime licenses.
+
+The package is built from the sources in this repository and the pinned
+RTL-SDR Blog source checkout used by the workflow. Distribution of the
+librtlsdr DLL must preserve the applicable GPL notices and source offer.

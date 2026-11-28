@@ -4,9 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    tags: ["decoder-v*"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   windows:
@@ -50,23 +51,33 @@ jobs:
         shell: msys2 {0}
         run: |
           set -eu
+          RTL_PREFIX="$PWD/rtlsdr-blog-prefix"
+          test -f "$RTL_PREFIX/include/rtl-sdr.h"
+          test -f "$RTL_PREFIX/lib/librtlsdr.dll.a"
           cmake -G Ninja -S decoder-native -B decoder-native/build \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_PREFIX_PATH="$PWD/rtlsdr-blog-prefix" \
+            -DRTLSDR_INCLUDE_DIR="$RTL_PREFIX/include" \
+            -DRTLSDR_LIBRARY="$RTL_PREFIX/lib/librtlsdr.dll.a" \
+            -DLIBUSB_LIBRARY=/ucrt64/lib/libusb-1.0.dll.a \
+            -DZMQ_INCLUDE_DIR=/ucrt64/include \
+            -DZMQ_LIBRARY=/ucrt64/lib/libzmq.dll.a \
             -DYURLAPS_WITH_RTLSDR=ON \
             -DYURLAPS_WITH_ZMQ=ON
       - name: Build and test
         shell: msys2 {0}
         run: |
           set -eu
-          cmake --build decoder-native/build
+          cmake --build decoder-native/build --parallel 2 --verbose
           ctest --test-dir decoder-native/build --output-on-failure
+          export PATH="$PWD/rtlsdr-blog-prefix/bin:/ucrt64/bin:$PATH"
+          test "$(decoder-native/build/YurLapsDecoder.exe --protocol-check)" = "YURLAPS_YLP1=1"
       - name: Package
         shell: msys2 {0}
         run: |
           set -eu
           mkdir -p decoder-out
           cp decoder-native/build/YurLapsDecoder.exe decoder-out/
+          cp decoder-native/NOTICES.txt decoder-out/
           cp rtlsdr-blog-prefix/bin/librtlsdr*.dll decoder-out/
           for dll in /ucrt64/bin/libusb-1.0*.dll \
                      /ucrt64/bin/libzmq*.dll /ucrt64/bin/libsodium*.dll \
@@ -75,8 +86,25 @@ jobs:
             test -e "$dll" && cp "$dll" decoder-out/ || true
           done
           ls -la decoder-out
+      - name: Create release archive
+        shell: msys2 {0}
+        run: |
+          set -eu
+          cp decoder-native/README.md decoder-out/README-decoder.md
+          cp decoder-native/CMakeLists.txt decoder-out/CMakeLists-decoder.txt
+          cd decoder-out
+          zip -qr ../YurLapsDecoder-windows-x64.zip .
       - uses: actions/upload-artifact@v4
         with:
           name: YurLapsDecoder-native-windows-x64
-          path: decoder-out
+          path: |
+            decoder-out
+            YurLapsDecoder-windows-x64.zip
           if-no-files-found: error
+      - name: Publish decoder GitHub Release
+        if: startsWith(github.ref, 'refs/tags/decoder-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: YurLapsDecoder-windows-x64.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true
