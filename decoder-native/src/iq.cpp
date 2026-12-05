@@ -23,10 +23,6 @@ constexpr int PREAMBLE_SYMBOLS = 16;
 constexpr int PAYLOAD_SYMBOLS = static_cast<int>(YURLAPS_PAYLOAD_SYMBOLS);
 constexpr int FRAME_BODY_SAMPLES = (PREAMBLE_SYMBOLS + PAYLOAD_SYMBOLS) * SAMPLES_PER_SYMBOL;
 constexpr int FRAME_WINDOW_SAMPLES = FRAME_BODY_SAMPLES + SAMPLES_PER_SYMBOL - 1;
-constexpr int RCHOURGLASS_BITS = 12 * 8;
-constexpr int RCHOURGLASS_FRAME_SAMPLES = RCHOURGLASS_BITS * SAMPLES_PER_SYMBOL;
-constexpr int RCHOURGLASS_MIN_PREAMBLE_MATCH = 14;
-constexpr std::uint16_t RCHOURGLASS_PREAMBLE = 0xf916;
 constexpr int YURLAPS_INIT_SAMPLES = static_cast<int>(YURLAPS_INIT_SYMBOLS) * SAMPLES_PER_SYMBOL;
 constexpr int YURLAPS_TAIL_SAMPLES = static_cast<int>(YURLAPS_TAIL_SYMBOLS) * SAMPLES_PER_SYMBOL;
 constexpr std::uint64_t QUIET_WINDOW_US = 40'000;
@@ -140,41 +136,6 @@ bool quick_preamble_gate(const std::vector<IqSample>& samples,
         if (score >= QUICK_PREAMBLE_SCORE) return true;
     }
     return false;
-}
-
-std::optional<std::array<std::uint8_t, 12>> decode_rchourglass_iq(
-    const std::vector<IqSample>& samples, std::size_t offset, int phase) {
-    if (offset + static_cast<std::size_t>(RCHOURGLASS_FRAME_SAMPLES) > samples.size()) {
-        return std::nullopt;
-    }
-    std::array<std::uint8_t, 12> bytes{};
-    std::uint8_t current = 0;
-    int bit_count = 0;
-    int preamble_matches = 0;
-    float previous_phase = 0.0f;
-    bool have_previous = false;
-    for (int bit = 0; bit < RCHOURGLASS_BITS; ++bit) {
-        const auto at = offset + static_cast<std::size_t>(bit * SAMPLES_PER_SYMBOL + phase);
-        std::complex<float> value{};
-        value += {samples[at].i, samples[at].q};
-        value += {samples[at + 1].i, samples[at + 1].q};
-        value /= 2.0f;
-        const float angle = std::arg(value);
-        const bool transition = have_previous
-            && std::cos(angle - previous_phase) < 0.0f;
-        previous_phase = angle;
-        have_previous = true;
-        current = static_cast<std::uint8_t>((current << 1) | (transition ? 1 : 0));
-        ++bit_count;
-        if (bit_count == 8) {
-            bytes[static_cast<std::size_t>(bit / 8)] = current;
-            current = 0;
-            bit_count = 0;
-        }
-    }
-    const auto preamble = static_cast<std::uint16_t>(bytes[0] << 8 | bytes[1]);
-    if (preamble != RCHOURGLASS_PREAMBLE) return std::nullopt;
-    return bytes;
 }
 
 FrameMetrics decode_metrics(const std::vector<IqSample>& samples,
