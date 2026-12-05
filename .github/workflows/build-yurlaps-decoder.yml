@@ -54,6 +54,8 @@ jobs:
           RTL_PREFIX="$PWD/rtlsdr-blog-prefix"
           test -f "$RTL_PREFIX/include/rtl-sdr.h"
           test -f "$RTL_PREFIX/lib/librtlsdr.dll.a"
+          # Never reuse a build tree copied from another OS or workspace.
+          rm -rf decoder-native/build
           cmake -G Ninja -S decoder-native -B decoder-native/build \
             -DCMAKE_BUILD_TYPE=Release \
             -DRTLSDR_INCLUDE_DIR="$RTL_PREFIX/include" \
