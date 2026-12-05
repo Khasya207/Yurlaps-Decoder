@@ -1,0 +1,1 @@
+/usr/bin/c++  -arch x86_64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/iq_test.dir/tests/iq_test.cpp.o -o iq_test  libyurlaps_decoder_core.a

@@ -11,6 +11,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(yurlaps_decoder_core
     src/protocol.cpp
     src/yurlaps.cpp
+    src/rchourglass.cpp
     src/iq.cpp
     src/passing.cpp
     src/rtl.cpp

@@ -1,0 +1,2 @@
+/usr/bin/ar qc libyurlaps_decoder_core.a CMakeFiles/yurlaps_decoder_core.dir/src/protocol.cpp.o CMakeFiles/yurlaps_decoder_core.dir/src/yurlaps.cpp.o CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass.cpp.o CMakeFiles/yurlaps_decoder_core.dir/src/iq.cpp.o CMakeFiles/yurlaps_decoder_core.dir/src/passing.cpp.o CMakeFiles/yurlaps_decoder_core.dir/src/rtl.cpp.o CMakeFiles/yurlaps_decoder_core.dir/src/zmq.cpp.o
+/usr/bin/ranlib libyurlaps_decoder_core.a

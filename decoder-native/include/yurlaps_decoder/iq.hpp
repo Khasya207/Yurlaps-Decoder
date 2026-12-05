@@ -13,7 +13,7 @@
 
 namespace yurlaps::decoder {
 
-enum class IqProtocol { YURLAPS };
+enum class IqProtocol { YURLAPS, RCHOURGLASS };
 
 struct IqSample {
     float i{};
