@@ -82,6 +82,7 @@ private:
     double dc_sum_q_ = 0.0;
     std::uint64_t dc_sample_count_ = 0;
     std::uint64_t absolute_samples_ = 0;
+    std::uint64_t rch_scanned_sample_ = 0;
     PassingCallback callback_;
     HitCallback hit_callback_;
     StatusCallback status_callback_;
@@ -111,6 +112,7 @@ private:
     void feed_samples(const std::vector<IqSample>& samples,
                       std::optional<std::uint64_t> host_timestamp_us);
     bool scan();
+    bool scan_rchourglass();
     void observe_noise(const std::vector<IqSample>& samples, bool frame_seen);
     float noise_floor_db() const;
     void add_hit(const IqPassing& hit);

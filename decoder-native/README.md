@@ -1,7 +1,9 @@
 # YurLaps Decoder Native
 
-C++20 decoder for the YLP-1 transponder protocol. Protocol definition:
-`../docs/YURLAPS-PROTOCOL-DRAFT.md`.
+C++20 decoder for YLP-1 and AMB/RC Hourglass IQ frames. The YLP-1 protocol
+specification is `../docs/YURLAPS-PROTOCOL-DRAFT.md`. The AMB/RCH path is an
+independent implementation of the observed RF framing and convolutional
+channel code; it does not link to or include OpenStint or RC Hourglass source.
 
 ## What it does
 
@@ -39,9 +41,9 @@ YurLapsDecoder --rtl [serial] [gain_db] [--debug] [--record file.iq]
 ## Output
 
 ```text
-P <timestamp_ms> YUL <id> <rssi_dbfs> <hits> <duration_us> <mer_db>
+P <timestamp_ms> YUL|RCH <id> <rssi_dbfs> <hits> <duration_us> <mer_db>
 S <timestamp_ms> <noise_dbfs> <dc_offset> <frames_received> <frames_processed> <jitter_p95_ms>
-H <timestamp_ms> YUL <id> <rssi_dbfs> <mer_db> <status>
+H <timestamp_ms> YUL|RCH <id> <rssi_dbfs> <mer_db> <status>
 ```
 
 | Line | Meaning |

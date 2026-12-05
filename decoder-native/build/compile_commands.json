@@ -1,0 +1,74 @@
+[
+{
+  "directory": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build",
+  "command": "/usr/bin/c++  -I\"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/include\" -std=c++20 -arch x86_64 -o CMakeFiles/yurlaps_decoder_core.dir/src/protocol.cpp.o -c \"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/protocol.cpp\"",
+  "file": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/protocol.cpp",
+  "output": "CMakeFiles/yurlaps_decoder_core.dir/src/protocol.cpp.o"
+},
+{
+  "directory": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build",
+  "command": "/usr/bin/c++  -I\"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/include\" -std=c++20 -arch x86_64 -o CMakeFiles/yurlaps_decoder_core.dir/src/yurlaps.cpp.o -c \"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/yurlaps.cpp\"",
+  "file": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/yurlaps.cpp",
+  "output": "CMakeFiles/yurlaps_decoder_core.dir/src/yurlaps.cpp.o"
+},
+{
+  "directory": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build",
+  "command": "/usr/bin/c++  -I\"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/include\" -std=c++20 -arch x86_64 -o CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass.cpp.o -c \"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/rchourglass.cpp\"",
+  "file": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/rchourglass.cpp",
+  "output": "CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass.cpp.o"
+},
+{
+  "directory": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build",
+  "command": "/usr/bin/c++  -I\"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/include\" -std=c++20 -arch x86_64 -o CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass_iq.cpp.o -c \"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/rchourglass_iq.cpp\"",
+  "file": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/rchourglass_iq.cpp",
+  "output": "CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass_iq.cpp.o"
+},
+{
+  "directory": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build",
+  "command": "/usr/bin/c++  -I\"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/include\" -std=c++20 -arch x86_64 -o CMakeFiles/yurlaps_decoder_core.dir/src/iq.cpp.o -c \"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/iq.cpp\"",
+  "file": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/iq.cpp",
+  "output": "CMakeFiles/yurlaps_decoder_core.dir/src/iq.cpp.o"
+},
+{
+  "directory": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build",
+  "command": "/usr/bin/c++  -I\"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/include\" -std=c++20 -arch x86_64 -o CMakeFiles/yurlaps_decoder_core.dir/src/passing.cpp.o -c \"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/passing.cpp\"",
+  "file": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/passing.cpp",
+  "output": "CMakeFiles/yurlaps_decoder_core.dir/src/passing.cpp.o"
+},
+{
+  "directory": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build",
+  "command": "/usr/bin/c++  -I\"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/include\" -std=c++20 -arch x86_64 -o CMakeFiles/yurlaps_decoder_core.dir/src/rtl.cpp.o -c \"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/rtl.cpp\"",
+  "file": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/rtl.cpp",
+  "output": "CMakeFiles/yurlaps_decoder_core.dir/src/rtl.cpp.o"
+},
+{
+  "directory": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build",
+  "command": "/usr/bin/c++  -I\"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/include\" -std=c++20 -arch x86_64 -o CMakeFiles/yurlaps_decoder_core.dir/src/zmq.cpp.o -c \"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/zmq.cpp\"",
+  "file": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/zmq.cpp",
+  "output": "CMakeFiles/yurlaps_decoder_core.dir/src/zmq.cpp.o"
+},
+{
+  "directory": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build",
+  "command": "/usr/bin/c++  -I\"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/include\" -std=c++20 -arch x86_64 -o CMakeFiles/YurLapsDecoder.dir/src/main.cpp.o -c \"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/main.cpp\"",
+  "file": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/src/main.cpp",
+  "output": "CMakeFiles/YurLapsDecoder.dir/src/main.cpp.o"
+},
+{
+  "directory": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build",
+  "command": "/usr/bin/c++  -I\"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/include\" -std=c++20 -arch x86_64 -o CMakeFiles/protocol_test.dir/tests/protocol_test.cpp.o -c \"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/tests/protocol_test.cpp\"",
+  "file": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/tests/protocol_test.cpp",
+  "output": "CMakeFiles/protocol_test.dir/tests/protocol_test.cpp.o"
+},
+{
+  "directory": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build",
+  "command": "/usr/bin/c++  -I\"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/include\" -std=c++20 -arch x86_64 -o CMakeFiles/iq_test.dir/tests/iq_test.cpp.o -c \"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/tests/iq_test.cpp\"",
+  "file": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/tests/iq_test.cpp",
+  "output": "CMakeFiles/iq_test.dir/tests/iq_test.cpp.o"
+},
+{
+  "directory": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build",
+  "command": "/usr/bin/c++  -I\"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/include\" -std=c++20 -arch x86_64 -o CMakeFiles/passing_test.dir/tests/passing_test.cpp.o -c \"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/tests/passing_test.cpp\"",
+  "file": "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/tests/passing_test.cpp",
+  "output": "CMakeFiles/passing_test.dir/tests/passing_test.cpp.o"
+}
+]

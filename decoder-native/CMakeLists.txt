@@ -7,11 +7,13 @@ option(YURLAPS_WITH_ZMQ "Build the ZeroMQ publisher" OFF)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(yurlaps_decoder_core
     src/protocol.cpp
     src/yurlaps.cpp
     src/rchourglass.cpp
+    src/rchourglass_iq.cpp
     src/iq.cpp
     src/passing.cpp
     src/rtl.cpp

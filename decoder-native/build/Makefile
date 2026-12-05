@@ -334,6 +334,30 @@ src/rchourglass.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass.cpp.s
 .PHONY : src/rchourglass.cpp.s
 
+src/rchourglass_iq.o: src/rchourglass_iq.cpp.o
+.PHONY : src/rchourglass_iq.o
+
+# target to build an object file
+src/rchourglass_iq.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass_iq.cpp.o
+.PHONY : src/rchourglass_iq.cpp.o
+
+src/rchourglass_iq.i: src/rchourglass_iq.cpp.i
+.PHONY : src/rchourglass_iq.i
+
+# target to preprocess a source file
+src/rchourglass_iq.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass_iq.cpp.i
+.PHONY : src/rchourglass_iq.cpp.i
+
+src/rchourglass_iq.s: src/rchourglass_iq.cpp.s
+.PHONY : src/rchourglass_iq.s
+
+# target to generate assembly for a file
+src/rchourglass_iq.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass_iq.cpp.s
+.PHONY : src/rchourglass_iq.cpp.s
+
 src/rtl.o: src/rtl.cpp.o
 .PHONY : src/rtl.o
 
@@ -507,6 +531,9 @@ help:
 	@echo "... src/rchourglass.o"
 	@echo "... src/rchourglass.i"
 	@echo "... src/rchourglass.s"
+	@echo "... src/rchourglass_iq.o"
+	@echo "... src/rchourglass_iq.i"
+	@echo "... src/rchourglass_iq.s"
 	@echo "... src/rtl.o"
 	@echo "... src/rtl.i"
 	@echo "... src/rtl.s"

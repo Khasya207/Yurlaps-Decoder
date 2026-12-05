@@ -1,5 +1,4 @@
 #include "yurlaps_decoder/protocol.hpp"
-#include "yurlaps_decoder/yurlaps.hpp"
 
 #include <charconv>
 #include <cstdlib>
