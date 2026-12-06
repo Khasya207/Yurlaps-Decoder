@@ -1,4 +1,5 @@
-protocol_test 29 0.00838644
-iq_test 20 0.0121601
-passing_test 29 0.00587135
+protocol_test 33 0.00609997
+iq_test 20 0
+passing_test 33 0.00486901
 ---
+iq_test

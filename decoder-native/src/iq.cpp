@@ -1,7 +1,6 @@
 #include "yurlaps_decoder/iq.hpp"
 
 #include "yurlaps_decoder/yurlaps.hpp"
-#include "yurlaps_decoder/rchourglass_iq.hpp"
 
 #include <algorithm>
 #include <array>
@@ -20,14 +19,7 @@ namespace yurlaps::decoder {
 namespace {
 
 constexpr int SAMPLES_PER_SYMBOL = 2;
-constexpr std::uint16_t RCHOURGLASS_PREAMBLE = 0xf916u;
 constexpr int PREAMBLE_SYMBOLS = 16;
-constexpr int RCH_PAYLOAD_SYMBOLS = 80;
-// Differential correlation is the only validated synchronization primitive
-// available for the current IQ format. Keep this gate high enough that a
-// random 16-symbol match cannot become a valid RCH event.
-constexpr float RCH_MIN_PREAMBLE_SCORE = 0.85f;
-constexpr float RCH_MIN_MER_DB = 3.0f;
 constexpr int PAYLOAD_SYMBOLS = static_cast<int>(YURLAPS_PAYLOAD_SYMBOLS);
 constexpr int FRAME_BODY_SAMPLES = (PREAMBLE_SYMBOLS + PAYLOAD_SYMBOLS) * SAMPLES_PER_SYMBOL;
 constexpr int FRAME_WINDOW_SAMPLES = FRAME_BODY_SAMPLES + SAMPLES_PER_SYMBOL - 1;
@@ -197,52 +189,6 @@ FrameMetrics decode_metrics(const std::vector<IqSample>& samples,
         20.0f * std::log10(amplitude / ADC_FULL_SCALE),
         mer,
     };
-}
-
-struct RchDifferential {
-    std::complex<float> value{};
-    float energy{};
-};
-
-RchDifferential rch_differential(const std::vector<IqSample>& samples,
-                                 std::size_t offset,
-                                 int phase) {
-    // RCH symbols occupy two IQ samples at the supported 2.5 MS/s capture
-    // rate. Differential demodulation must compare equal positions in
-    // adjacent symbols; comparing adjacent ADC samples only measures the
-    // within-symbol carrier continuity and loses the transmitted bit.
-    const auto at = offset + static_cast<std::size_t>(phase);
-    if (at < static_cast<std::size_t>(SAMPLES_PER_SYMBOL)
-        || at + static_cast<std::size_t>(SAMPLES_PER_SYMBOL - 1) >= samples.size()) return {};
-    const auto previous = std::complex<float>{
-        samples[at - SAMPLES_PER_SYMBOL].i, samples[at - SAMPLES_PER_SYMBOL].q};
-    const auto current = std::complex<float>{samples[at].i, samples[at].q};
-    const auto differential = current * std::conj(previous);
-    return {differential, std::norm(differential)};
-}
-
-bool rch_preamble(const std::vector<IqSample>& samples,
-                  std::size_t offset,
-                  int phase,
-                  std::complex<float>& rotation,
-                  float& score) {
-    std::complex<float> correlation{};
-    float energy = 0.0f;
-    for (int symbol = 0; symbol < PREAMBLE_SYMBOLS; ++symbol) {
-        const auto differential = rch_differential(
-            samples, offset + static_cast<std::size_t>(symbol * SAMPLES_PER_SYMBOL), phase);
-        const auto bit = (RCHOURGLASS_PREAMBLE
-            & (1u << (PREAMBLE_SYMBOLS - 1 - symbol))) != 0u;
-        correlation += differential.value * (bit ? 1.0f : -1.0f);
-        energy += differential.energy;
-    }
-    score = energy > 1e-6f
-        ? std::norm(correlation) / (energy * static_cast<float>(PREAMBLE_SYMBOLS))
-        : 0.0f;
-    rotation = std::abs(correlation) > 1e-6f
-        ? std::conj(correlation / std::abs(correlation))
-        : std::complex<float>{1.0f, 0.0f};
-    return score >= RCH_MIN_PREAMBLE_SCORE;
 }
 
 }  // namespace
@@ -474,77 +420,7 @@ void IqDecoder::add_hit(const IqPassing& hit) {
     found->second.hits.push_back({hit.sample_index, hit.rssi_db, hit.mer_db});
 }
 
-bool IqDecoder::scan_rchourglass() {
-    constexpr std::size_t preamble_samples = PREAMBLE_SYMBOLS * SAMPLES_PER_SYMBOL;
-    constexpr std::size_t payload_samples = RCH_PAYLOAD_SYMBOLS * SAMPLES_PER_SYMBOL;
-    constexpr std::size_t frame_samples = preamble_samples + payload_samples;
-    if (buffer_.size() < frame_samples + 1) return false;
-
-    bool seen = false;
-    const std::size_t start = std::max<std::size_t>(1, rch_scanned_sample_ > absolute_samples_
-        ? static_cast<std::size_t>(rch_scanned_sample_ - absolute_samples_) : 0);
-    const std::size_t limit = buffer_.size() - frame_samples;
-    for (std::size_t offset = start; offset <= limit; ++offset) {
-        std::complex<float> rotation{};
-        float score = 0.0f;
-        int best_phase = 0;
-        bool found = false;
-        for (int phase = 0; phase < SAMPLES_PER_SYMBOL; ++phase) {
-            std::complex<float> candidate_rotation{};
-            float candidate_score = 0.0f;
-            if (rch_preamble(buffer_, offset, phase, candidate_rotation, candidate_score)
-                && (!found || candidate_score > score)) {
-                rotation = candidate_rotation;
-                score = candidate_score;
-                best_phase = phase;
-                found = true;
-            }
-        }
-        if (!found) continue;
-
-        std::array<std::uint8_t, RCH_PAYLOAD_SYMBOLS> softbits{};
-        float amplitude = 0.0f;
-        for (int symbol = 0; symbol < RCH_PAYLOAD_SYMBOLS; ++symbol) {
-            const auto differential = rch_differential(
-                buffer_, offset + preamble_samples
-                    + static_cast<std::size_t>(symbol * SAMPLES_PER_SYMBOL), best_phase);
-            amplitude += std::abs(differential.value);
-        }
-        amplitude = std::max(amplitude / static_cast<float>(RCH_PAYLOAD_SYMBOLS), 1e-6f);
-        float error_power = 0.0f;
-        for (int symbol = 0; symbol < RCH_PAYLOAD_SYMBOLS; ++symbol) {
-            const auto differential = rch_differential(
-                buffer_, offset + preamble_samples
-                    + static_cast<std::size_t>(symbol * SAMPLES_PER_SYMBOL), best_phase);
-            const auto corrected = differential.value * rotation;
-            const float normalized = std::clamp(corrected.real() / amplitude, -1.0f, 1.0f);
-            softbits[static_cast<std::size_t>(symbol)] = static_cast<std::uint8_t>(
-                std::clamp(static_cast<int>(127.5f + normalized * 127.5f), 0, 255));
-            const float sign = corrected.real() >= 0.0f ? 1.0f : -1.0f;
-            error_power += std::norm(corrected - std::complex<float>{sign * amplitude, 0.0f});
-        }
-        const float evm = std::sqrt(error_power / static_cast<float>(RCH_PAYLOAD_SYMBOLS)) / amplitude;
-        const float mer = evm > 1e-6f ? std::clamp(-20.0f * std::log10(evm), -20.0f, 60.0f) : 60.0f;
-        const auto frame = decode_rchourglass_iq(softbits);
-        const auto preamble_sample = absolute_samples_ + offset;
-        if (frame && mer >= RCH_MIN_MER_DB) {
-            ++frames_received_;
-            ++frames_processed_;
-            const float signal_db = 20.0f * std::log10(std::max(amplitude, 1e-6f) / ADC_FULL_SCALE);
-            if (hit_callback_) hit_callback_({preamble_sample, timestamp_for_sample(preamble_sample),
-                                               IqProtocol::RCHOURGLASS, frame->id, signal_db, mer, frame->status});
-            add_hit({preamble_sample, timestamp_for_sample(preamble_sample), IqProtocol::RCHOURGLASS,
-                     frame->id, signal_db, 1, 0, mer});
-            seen = true;
-        }
-        offset += frame_samples - SAMPLES_PER_SYMBOL;
-    }
-    rch_scanned_sample_ = absolute_samples_ + (buffer_.size() > frame_samples ? buffer_.size() - frame_samples : 0);
-    return seen;
-}
-
 bool IqDecoder::scan() {
-    scan_rchourglass();
     std::size_t cursor = 0;
     bool frame_seen = false;
     while (buffer_.size() - cursor >= static_cast<std::size_t>(FRAME_WINDOW_SAMPLES)) {

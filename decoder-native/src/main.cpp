@@ -31,18 +31,9 @@ double finite_noise(float value) {
     return std::isfinite(value) ? static_cast<double>(value) : -99.0;
 }
 
-const char* protocol_name(yurlaps::decoder::IqProtocol protocol) {
-    // YurLaps currently accepts only the YUL wire label. Keep RCH as an
-    // internal decoder protocol, but expose its passing in the same
-    // application-compatible shape as a YURLAPS passing.
-    (void)protocol;
-    return "YUL";
-}
-
 std::string passing_line(const yurlaps::decoder::IqPassing& passing) {
     std::ostringstream line;
-    line << "P " << passing.timestamp_us / 1000 << ' ' << protocol_name(passing.protocol)
-         << ' ' << passing.id << ' '
+    line << "P " << passing.timestamp_us / 1000 << " YUL " << passing.id << ' '
          << std::fixed << std::setprecision(2) << passing.rssi_db << ' ' << passing.hits
          << ' ' << passing.duration_us << ' ' << std::setprecision(1) << passing.mer_db;
     return line.str();
@@ -59,8 +50,7 @@ std::string status_line(const yurlaps::decoder::IqStatus& status) {
 
 std::string hit_line(const yurlaps::decoder::IqHit& hit) {
     std::ostringstream line;
-    line << "H " << hit.timestamp_us / 1000 << ' ' << protocol_name(hit.protocol)
-         << ' ' << hit.id << ' ' << std::fixed
+    line << "H " << hit.timestamp_us / 1000 << " YUL " << hit.id << ' ' << std::fixed
          << std::setprecision(2) << hit.rssi_db << ' ' << std::setprecision(1) << hit.mer_db
          << ' ' << static_cast<unsigned>(hit.status);
     return line.str();

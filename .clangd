@@ -1,5 +1,0 @@
-CompileFlags:
-  CompilationDatabase: decoder-native/build
-  Add:
-    - -std=c++20
-    - -Idecoder-native/include

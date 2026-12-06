@@ -1,6 +1,5 @@
 #include "yurlaps_decoder/iq.hpp"
 #include "yurlaps_decoder/yurlaps.hpp"
-#include "yurlaps_decoder/rchourglass_iq.hpp"
 
 #include <cassert>
 #include <complex>
@@ -9,42 +8,6 @@
 #include <vector>
 
 using namespace yurlaps::decoder;
-
-namespace {
-
-std::array<std::uint8_t, 80> encode_rch_payload(std::uint32_t id, std::uint8_t status) {
-    const std::uint32_t value = (id << 8u) | status;
-    std::array<std::uint8_t, 80> symbols{};
-    for (int bit = 0; bit < 32; ++bit) {
-        const auto one = (value & (1u << (31 - bit))) != 0u;
-        symbols[static_cast<std::size_t>(bit)] = one ? 255u : 0u;
-    }
-    return symbols;
-}
-
-std::vector<IqSample> make_rch_iq(const std::array<std::uint8_t, 80>& payload,
-                                  float carrier_phase) {
-    std::vector<IqSample> samples;
-    samples.reserve(1 + (16 + 80) * 2 + 1);
-    std::complex<float> carrier = std::polar(0.8f, carrier_phase);
-    samples.push_back({carrier.real(), carrier.imag()});
-
-    const auto append_channel_symbol = [&samples, &carrier](bool one) {
-        if (one) carrier = -carrier;
-        samples.push_back({carrier.real(), carrier.imag()});
-        samples.push_back({carrier.real(), carrier.imag()});
-    };
-    for (int bit = 15; bit >= 0; --bit) {
-        append_channel_symbol((0xf916u & (1u << bit)) != 0u);
-    }
-    for (const auto symbol : payload) {
-        append_channel_symbol(symbol > 127u);
-    }
-    samples.push_back({carrier.real(), carrier.imag()});
-    return samples;
-}
-
-}  // namespace
 
 int main() {
     std::vector<IqSample> samples;
@@ -86,36 +49,6 @@ int main() {
     timed_decoder.flush();
     assert(timed.size() == 1);
     assert(timed.front().timestamp_us >= 300'000);
-
-    const auto rch_payload = encode_rch_payload(0x23e355u, 0xffu);
-    const auto rch_frame = decode_rchourglass_iq(rch_payload);
-    assert(rch_frame && rch_frame->id == 0x23e355u && rch_frame->status == 0xffu);
-
-    const auto rch_frame_samples = make_rch_iq(rch_payload, 1.17f);
-    std::vector<IqSample> rch_samples;
-    rch_samples.insert(rch_samples.end(), rch_frame_samples.begin(), rch_frame_samples.end());
-    rch_samples.insert(rch_samples.end(), 100, {0.0f, 0.0f});
-    rch_samples.insert(rch_samples.end(), rch_frame_samples.begin(), rch_frame_samples.end());
-
-    IqDecoder rch_decoder;
-    std::vector<IqHit> rch_hits;
-    std::vector<IqPassing> rch_passings;
-    rch_decoder.set_hit_callback([&rch_hits](const IqHit& hit) { rch_hits.push_back(hit); });
-    rch_decoder.set_callback([&rch_passings](const IqPassing& passing) {
-        rch_passings.push_back(passing);
-    });
-    const std::size_t split = rch_samples.size() / 2;
-    rch_decoder.feed(std::vector<IqSample>(rch_samples.begin(), rch_samples.begin() + split));
-    rch_decoder.feed(std::vector<IqSample>(rch_samples.begin() + split, rch_samples.end()));
-    rch_decoder.flush();
-    assert(rch_hits.size() == 2);
-    assert(rch_hits.front().protocol == IqProtocol::RCHOURGLASS);
-    assert(rch_hits.front().id == 0x23e355u);
-    assert(rch_hits.front().status == 0xffu);
-    assert(rch_passings.size() == 1);
-    assert(rch_passings.front().protocol == IqProtocol::RCHOURGLASS);
-    assert(rch_passings.front().id == 0x23e355u);
-    assert(rch_passings.front().hits == 2u);
 
     std::cout << "iq tests passed\n";
 }

@@ -8,7 +8,7 @@
 
 namespace yurlaps::decoder {
 
-enum class TransponderType { YURLAPS, RCHOURGLASS };
+enum class TransponderType { YURLAPS };
 
 struct Passing {
     std::uint64_t timestamp_ms{};

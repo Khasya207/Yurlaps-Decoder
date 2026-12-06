@@ -1,18 +1,18 @@
-Start testing: Dec 06 11:51 WIB
+Start testing: Dec 06 22:28 WIB
 ----------------------------------------------------------
 1/3 Testing: protocol_test
 1/3 Test: protocol_test
 Command: "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build/protocol_test"
 Directory: /Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build
-"protocol_test" start time: Dec 06 11:51 WIB
+"protocol_test" start time: Dec 06 22:28 WIB
 Output:
 ----------------------------------------------------------
 protocol tests passed
 <end of output>
-Test time =   0.24 sec
+Test time =   0.20 sec
 ----------------------------------------------------------
 Test Passed.
-"protocol_test" end time: Dec 06 11:51 WIB
+"protocol_test" end time: Dec 06 22:28 WIB
 "protocol_test" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -20,15 +20,15 @@ Test Passed.
 2/3 Test: iq_test
 Command: "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build/iq_test"
 Directory: /Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build
-"iq_test" start time: Dec 06 11:51 WIB
+"iq_test" start time: Dec 06 22:28 WIB
 Output:
 ----------------------------------------------------------
-iq tests passed
+Assertion failed: (rch_frame && rch_frame->id == 0x23e355u && rch_frame->status == 0xffu), function main, file iq_test.cpp, line 114.
 <end of output>
-Test time =   0.24 sec
+Test time =   0.20 sec
 ----------------------------------------------------------
-Test Passed.
-"iq_test" end time: Dec 06 11:51 WIB
+Test Failed.
+"iq_test" end time: Dec 06 22:28 WIB
 "iq_test" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -36,15 +36,15 @@ Test Passed.
 3/3 Test: passing_test
 Command: "/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build/passing_test"
 Directory: /Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/build
-"passing_test" start time: Dec 06 11:51 WIB
+"passing_test" start time: Dec 06 22:28 WIB
 Output:
 ----------------------------------------------------------
 <end of output>
-Test time =   0.17 sec
+Test time =   0.16 sec
 ----------------------------------------------------------
 Test Passed.
-"passing_test" end time: Dec 06 11:51 WIB
+"passing_test" end time: Dec 06 22:28 WIB
 "passing_test" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 06 11:51 WIB
+End testing: Dec 06 22:28 WIB

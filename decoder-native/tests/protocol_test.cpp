@@ -1,6 +1,5 @@
 #include "yurlaps_decoder/protocol.hpp"
 #include "yurlaps_decoder/yurlaps.hpp"
-#include "yurlaps_decoder/rchourglass.hpp"
 
 #include <array>
 #include <cassert>
@@ -32,18 +31,10 @@ int main() {
         assert(high && high->id == id);
     }
 
-    const std::array<std::uint8_t, 12> rc_bytes{
-        0xf9, 0x16, 0xe1, 0xcb, 0x12, 0x1c, 0xc9, 0xd6,
-        0xc3, 0xe0, 0xff, 0x0f};
-    const auto rc_frame = decode_rchourglass(rc_bytes);
-    assert(rc_frame && rc_frame->id == 2351957u);
     const auto passing = parse_line("P 100 YUL 2504260 -12.5 3 80 22.4");
     assert(passing && std::holds_alternative<Passing>(*passing));
     assert(std::get<Passing>(*passing).type == TransponderType::YURLAPS);
     assert(std::get<Passing>(*passing).id == 2504260u);
-    const auto rc = parse_line("P 101 RCH 2351957 -18.0 2 120");
-    assert(rc && std::get<Passing>(*rc).type == TransponderType::RCHOURGLASS);
-    assert(format_event(*rc) == "P 101 RCH 2351957 -18.000 2 120");
     assert(!parse_line("P 100 LEGACY 2504260 -12.5 3 80 22.4"));
     assert(!parse_line("T 100 LEGACY 2504260 10"));
     assert(!parse_line("L 100 START -8.3"));

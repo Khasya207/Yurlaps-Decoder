@@ -1,4 +1,5 @@
 #include "yurlaps_decoder/protocol.hpp"
+#include "yurlaps_decoder/yurlaps.hpp"
 
 #include <charconv>
 #include <cstdlib>
@@ -39,12 +40,7 @@ std::optional<T> number(const std::string& value) {
 
 std::optional<TransponderType> type_of(const std::string& value) {
     if (value == "YUL" || value == "YURLAPS") return TransponderType::YURLAPS;
-    if (value == "RCH" || value == "RCHOURGLASS") return TransponderType::RCHOURGLASS;
     return std::nullopt;
-}
-
-const char* type_name(TransponderType type) {
-    return type == TransponderType::RCHOURGLASS ? "RCH" : "YUL";
 }
 
 }  // namespace
@@ -94,7 +90,7 @@ std::string format_event(const Event& event) {
         using T = std::decay_t<decltype(value)>;
         if constexpr (std::is_same_v<T, Passing>) {
             out << "P " << value.timestamp_ms << ' '
-                << type_name(value.type) << ' '
+                << "YUL" << ' '
                 << value.id << ' ' << value.rssi << ' ' << value.hits << ' '
                 << value.duration_us;
             if (value.mer) out << ' ' << *value.mer;

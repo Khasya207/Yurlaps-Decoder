@@ -11,12 +11,6 @@ contains these third-party components, each under its own license:
   https://zeromq.org/
 - MinGW-w64 runtime libraries: their respective GCC/runtime licenses.
 
-The AMB/RC Hourglass IQ decoder in this repository is an independent
-implementation. It does not include, link to, or redistribute OpenStint or
-RC Hourglass firmware/source. Any distribution of third-party protocol-derived
-work remains subject to the applicable rights and licenses; this notice is not
-legal advice.
-
 The package is built from the sources in this repository and the pinned
 RTL-SDR Blog source checkout used by the workflow. Distribution of the
 librtlsdr DLL must preserve the applicable GPL notices and source offer.

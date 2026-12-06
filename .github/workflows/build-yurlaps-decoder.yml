@@ -54,8 +54,6 @@ jobs:
           RTL_PREFIX="$PWD/rtlsdr-blog-prefix"
           test -f "$RTL_PREFIX/include/rtl-sdr.h"
           test -f "$RTL_PREFIX/lib/librtlsdr.dll.a"
-          # Never reuse a build tree copied from another OS or workspace.
-          rm -rf decoder-native/build
           cmake -G Ninja -S decoder-native -B decoder-native/build \
             -DCMAKE_BUILD_TYPE=Release \
             -DRTLSDR_INCLUDE_DIR="$RTL_PREFIX/include" \
@@ -80,14 +78,7 @@ jobs:
           mkdir -p decoder-out
           cp decoder-native/build/YurLapsDecoder.exe decoder-out/
           cp decoder-native/NOTICES.txt decoder-out/
-          # The RTL-SDR Blog install name can vary between CMake versions
-          # (for example librtlsdr.dll or rtlsdr.dll). Locate the installed
-          # runtime instead of assuming one filename in bin/.
-          rtl_dll="$(find rtlsdr-blog-prefix -type f \
-            \( -iname 'librtlsdr*.dll' -o -iname 'rtlsdr*.dll' \) \
-            -print -quit)"
-          test -n "$rtl_dll"
-          cp "$rtl_dll" decoder-out/
+          cp rtlsdr-blog-prefix/bin/librtlsdr*.dll decoder-out/
           for dll in /ucrt64/bin/libusb-1.0*.dll \
                      /ucrt64/bin/libzmq*.dll /ucrt64/bin/libsodium*.dll \
                      /ucrt64/bin/libgcc_s_seh-1.dll /ucrt64/bin/libstdc++-6.dll \
