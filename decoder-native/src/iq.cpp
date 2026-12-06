@@ -207,9 +207,15 @@ struct RchDifferential {
 RchDifferential rch_differential(const std::vector<IqSample>& samples,
                                  std::size_t offset,
                                  int phase) {
+    // RCH symbols occupy two IQ samples at the supported 2.5 MS/s capture
+    // rate. Differential demodulation must compare equal positions in
+    // adjacent symbols; comparing adjacent ADC samples only measures the
+    // within-symbol carrier continuity and loses the transmitted bit.
     const auto at = offset + static_cast<std::size_t>(phase);
-    if (at == 0 || at >= samples.size()) return {};
-    const auto previous = std::complex<float>{samples[at - 1].i, samples[at - 1].q};
+    if (at < static_cast<std::size_t>(SAMPLES_PER_SYMBOL)
+        || at + static_cast<std::size_t>(SAMPLES_PER_SYMBOL - 1) >= samples.size()) return {};
+    const auto previous = std::complex<float>{
+        samples[at - SAMPLES_PER_SYMBOL].i, samples[at - SAMPLES_PER_SYMBOL].q};
     const auto current = std::complex<float>{samples[at].i, samples[at].q};
     const auto differential = current * std::conj(previous);
     return {differential, std::norm(differential)};
