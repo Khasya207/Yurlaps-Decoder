@@ -13,34 +13,11 @@ using namespace yurlaps::decoder;
 namespace {
 
 std::array<std::uint8_t, 80> encode_rch_payload(std::uint32_t id, std::uint8_t status) {
-    std::uint32_t message = 0;
-    int id_bit = 23;
-    int status_bit = 7;
-    for (int stream_bit = 0; stream_bit < 32; ++stream_bit) {
-        const bool is_status = (stream_bit & 3) == 0;
-        const unsigned value = is_status
-            ? ((status >> status_bit--) & 1u)
-            : ((id >> id_bit--) & 1u);
-        message |= value << stream_bit;
-    }
-
+    const std::uint32_t value = (id << 8u) | status;
     std::array<std::uint8_t, 80> symbols{};
-    std::uint64_t history = 0;
-    int previous = 0;
-    for (int step = 0; step < 40; ++step) {
-        const int input = step < 32 ? static_cast<int>((message >> (31 - step)) & 1u) : 0;
-        history = (history << 1u) | static_cast<std::uint64_t>(input);
-        const auto reg = static_cast<std::uint32_t>(history & 0x00ffffffu);
-        const auto parity = [](std::uint32_t value) {
-            int result = 0;
-            while (value != 0u) { result ^= static_cast<int>(value & 1u); value >>= 1u; }
-            return result;
-        };
-        const int first = previous ^ parity(reg & 0x00eec20fu);
-        const int second = first ^ parity(reg & 0x00eec20du);
-        symbols[static_cast<std::size_t>(step * 2)] = first ? 255u : 0u;
-        symbols[static_cast<std::size_t>(step * 2 + 1)] = second ? 255u : 0u;
-        previous = second;
+    for (int bit = 0; bit < 32; ++bit) {
+        const auto one = (value & (1u << (31 - bit))) != 0u;
+        symbols[static_cast<std::size_t>(bit)] = one ? 255u : 0u;
     }
     return symbols;
 }

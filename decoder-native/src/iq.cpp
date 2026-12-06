@@ -23,8 +23,11 @@ constexpr int SAMPLES_PER_SYMBOL = 2;
 constexpr std::uint16_t RCHOURGLASS_PREAMBLE = 0xf916u;
 constexpr int PREAMBLE_SYMBOLS = 16;
 constexpr int RCH_PAYLOAD_SYMBOLS = 80;
-constexpr float RCH_MIN_PREAMBLE_SCORE = 0.78f;
-constexpr float RCH_MIN_MER_DB = 10.0f;
+// Differential correlation is the only validated synchronization primitive
+// available for the current IQ format. Keep this gate high enough that a
+// random 16-symbol match cannot become a valid RCH event.
+constexpr float RCH_MIN_PREAMBLE_SCORE = 0.85f;
+constexpr float RCH_MIN_MER_DB = 3.0f;
 constexpr int PAYLOAD_SYMBOLS = static_cast<int>(YURLAPS_PAYLOAD_SYMBOLS);
 constexpr int FRAME_BODY_SAMPLES = (PREAMBLE_SYMBOLS + PAYLOAD_SYMBOLS) * SAMPLES_PER_SYMBOL;
 constexpr int FRAME_WINDOW_SAMPLES = FRAME_BODY_SAMPLES + SAMPLES_PER_SYMBOL - 1;
