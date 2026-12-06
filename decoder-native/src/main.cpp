@@ -32,7 +32,11 @@ double finite_noise(float value) {
 }
 
 const char* protocol_name(yurlaps::decoder::IqProtocol protocol) {
-    return protocol == yurlaps::decoder::IqProtocol::RCHOURGLASS ? "RCH" : "YUL";
+    // YurLaps currently accepts only the YUL wire label. Keep RCH as an
+    // internal decoder protocol, but expose its passing in the same
+    // application-compatible shape as a YURLAPS passing.
+    (void)protocol;
+    return "YUL";
 }
 
 std::string passing_line(const yurlaps::decoder::IqPassing& passing) {
