@@ -78,7 +78,15 @@ jobs:
           mkdir -p decoder-out
           cp decoder-native/build/YurLapsDecoder.exe decoder-out/
           cp decoder-native/NOTICES.txt decoder-out/
-          cp rtlsdr-blog-prefix/bin/librtlsdr*.dll decoder-out/
+          # The DLL's install location/name varies by CMake setup; search the prefix and build tree.
+          rtl_dll="$(find rtlsdr-blog-prefix rtlsdr-blog-build -type f \( -iname 'librtlsdr*.dll' -o -iname 'rtlsdr*.dll' \) | head -n 1)"
+          if [ -z "$rtl_dll" ]; then
+            echo "rtlsdr DLL not found. Prefix contents:"
+            find rtlsdr-blog-prefix rtlsdr-blog-build -type f \( -iname '*.dll' -o -iname '*.dll.a' \)
+            exit 1
+          fi
+          echo "Using $rtl_dll"
+          cp "$rtl_dll" decoder-out/
           for dll in /ucrt64/bin/libusb-1.0*.dll \
                      /ucrt64/bin/libzmq*.dll /ucrt64/bin/libsodium*.dll \
                      /ucrt64/bin/libgcc_s_seh-1.dll /ucrt64/bin/libstdc++-6.dll \
