@@ -1,5 +1,5 @@
-protocol_test 17 0.00888187
-iq_test 13 0.0114358
-passing_test 17 0.00835531
-rc3_test 17 0.0114404
+protocol_test 20 0.00224829
+iq_test 16 0.00181691
+passing_test 20 0.00117546
+rc3_test 20 0.00373702
 ---

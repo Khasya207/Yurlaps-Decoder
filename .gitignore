@@ -1,0 +1,8 @@
+# CMake state that is machine specific. The build tree itself is committed,
+# but a committed cache pins absolute paths and breaks clones and CI.
+decoder-native/build/CMakeCache.txt
+decoder-native/build/cmake_install.cmake
+decoder-native/build/compile_commands.json
+decoder-native/build-san/
+decoder-native/build-*/
+*.iq

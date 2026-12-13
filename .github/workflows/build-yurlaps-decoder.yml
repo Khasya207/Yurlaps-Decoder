@@ -51,6 +51,9 @@ jobs:
         shell: msys2 {0}
         run: |
           set -eu
+          # build/ is committed, but its CMakeCache holds the author's paths.
+          # A stale cache makes CMake refuse the checkout directory on CI.
+          rm -rf decoder-native/build
           RTL_PREFIX="$PWD/rtlsdr-blog-prefix"
           test -f "$RTL_PREFIX/include/rtl-sdr.h"
           test -f "$RTL_PREFIX/lib/librtlsdr.dll.a"
@@ -70,7 +73,10 @@ jobs:
           cmake --build decoder-native/build --parallel 2 --verbose
           ctest --test-dir decoder-native/build --output-on-failure
           export PATH="$PWD/rtlsdr-blog-prefix/bin:/ucrt64/bin:$PATH"
-          test "$(decoder-native/build/YurLapsDecoder.exe --protocol-check)" = "YURLAPS_YLP1=1"
+          check="$(decoder-native/build/YurLapsDecoder.exe --protocol-check | tr -d '\r')"
+          echo "$check"
+          echo "$check" | grep -qx 'YURLAPS_YLP1=1'
+          echo "$check" | grep -qx 'YURLAPS_RC3=1'
       - name: Package
         shell: msys2 {0}
         run: |
