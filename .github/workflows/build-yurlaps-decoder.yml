@@ -51,8 +51,8 @@ jobs:
         shell: msys2 {0}
         run: |
           set -eu
-          # build/ is committed, but its CMakeCache holds the author's paths.
-          # A stale cache makes CMake refuse the checkout directory on CI.
+          # Start from a clean build tree so no cache or binary from a local
+          # checkout can leak into the release.
           rm -rf decoder-native/build
           RTL_PREFIX="$PWD/rtlsdr-blog-prefix"
           test -f "$RTL_PREFIX/include/rtl-sdr.h"

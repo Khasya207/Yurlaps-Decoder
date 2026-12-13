@@ -1,1 +1,0 @@
-/usr/bin/c++ -O3 -DNDEBUG -arch x86_64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/rc3_test.dir/tests/rc3_test.cpp.o -o rc3_test  libyurlaps_decoder_core.a
