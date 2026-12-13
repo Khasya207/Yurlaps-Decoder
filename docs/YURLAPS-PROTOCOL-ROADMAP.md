@@ -5,6 +5,7 @@ Done:
 - Encoder and decoder with golden vectors and generated IQ fixtures.
 - Live capture and decode on an RTL-SDR Blog V4 with a test transponder.
 - Two-transponder ordering at 28 mm spacing.
+- AMBrc / RC Hourglass (RC3) decoding, reported as `YUL`.
 
 Next:
 1. Write the PIC16F18313 hardware setup from the datasheet (`firmware/`).
@@ -17,3 +18,6 @@ Next:
 6. Three-transponder and 150 km/h tests; detection and false-detection rates.
 7. Measure CPU load on Windows and Orange Pi 4 Pro.
 8. Clean-room rewrite of anything `PROVENANCE.md` flags.
+9. Validate RC3 on a real AMB/RC Hourglass transponder: tune the marker score,
+   beam distance and status window against a real capture, and add an RC4
+   decoder (different payload code, same marker) once captures exist.

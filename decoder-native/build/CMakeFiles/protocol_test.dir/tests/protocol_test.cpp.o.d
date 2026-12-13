@@ -773,10 +773,8 @@ CMakeFiles/protocol_test.dir/tests/protocol_test.cpp.o: \
   /Users/khasya/MY\ file/voron\ trident/YurLapsDecoder/Yurlaps\ Decoder/decoder-native/include/yurlaps_decoder/yurlaps.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/array \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__utility/empty.h \
-  /Users/khasya/MY\ file/voron\ trident/YurLapsDecoder/Yurlaps\ Decoder/decoder-native/include/yurlaps_decoder/rchourglass.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/cassert \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_assert.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_static_assert.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/ios \

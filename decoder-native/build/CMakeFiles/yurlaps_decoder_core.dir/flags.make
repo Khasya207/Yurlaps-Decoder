@@ -6,7 +6,7 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I"/Users/khasya/MY file/voron trident/YurLapsDecoder/Yurlaps Decoder/decoder-native/include"
 
-CXX_FLAGSx86_64 = -std=c++20 -arch x86_64
+CXX_FLAGSx86_64 = -O3 -DNDEBUG -std=c++20 -arch x86_64
 
-CXX_FLAGS = -std=c++20 -arch x86_64
+CXX_FLAGS = -O3 -DNDEBUG -std=c++20 -arch x86_64
 

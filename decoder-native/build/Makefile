@@ -192,6 +192,19 @@ passing_test/fast:
 .PHONY : passing_test/fast
 
 #=============================================================================
+# Target rules for targets named rc3_test
+
+# Build rule for target.
+rc3_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 rc3_test
+.PHONY : rc3_test
+
+# fast build rule for target.
+rc3_test/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rc3_test.dir/build.make CMakeFiles/rc3_test.dir/build
+.PHONY : rc3_test/fast
+
+#=============================================================================
 # Convenience rules to build test dependencies.
 
 # Build the dependencies of a test.
@@ -208,6 +221,11 @@ test_prep/passing_test: cmake_check_build_system
 test_prep/protocol_test: cmake_check_build_system
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/protocol_test
 .PHONY : test_prep/protocol_test
+
+# Build the dependencies of a test.
+test_prep/rc3_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/rc3_test
+.PHONY : test_prep/rc3_test
 
 # Build the dependencies of a test.
 test_prep/all: cmake_check_build_system
@@ -310,53 +328,29 @@ src/protocol.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/protocol.cpp.s
 .PHONY : src/protocol.cpp.s
 
-src/rchourglass.o: src/rchourglass.cpp.o
-.PHONY : src/rchourglass.o
+src/rc3.o: src/rc3.cpp.o
+.PHONY : src/rc3.o
 
 # target to build an object file
-src/rchourglass.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass.cpp.o
-.PHONY : src/rchourglass.cpp.o
+src/rc3.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/rc3.cpp.o
+.PHONY : src/rc3.cpp.o
 
-src/rchourglass.i: src/rchourglass.cpp.i
-.PHONY : src/rchourglass.i
-
-# target to preprocess a source file
-src/rchourglass.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass.cpp.i
-.PHONY : src/rchourglass.cpp.i
-
-src/rchourglass.s: src/rchourglass.cpp.s
-.PHONY : src/rchourglass.s
-
-# target to generate assembly for a file
-src/rchourglass.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass.cpp.s
-.PHONY : src/rchourglass.cpp.s
-
-src/rchourglass_iq.o: src/rchourglass_iq.cpp.o
-.PHONY : src/rchourglass_iq.o
-
-# target to build an object file
-src/rchourglass_iq.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass_iq.cpp.o
-.PHONY : src/rchourglass_iq.cpp.o
-
-src/rchourglass_iq.i: src/rchourglass_iq.cpp.i
-.PHONY : src/rchourglass_iq.i
+src/rc3.i: src/rc3.cpp.i
+.PHONY : src/rc3.i
 
 # target to preprocess a source file
-src/rchourglass_iq.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass_iq.cpp.i
-.PHONY : src/rchourglass_iq.cpp.i
+src/rc3.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/rc3.cpp.i
+.PHONY : src/rc3.cpp.i
 
-src/rchourglass_iq.s: src/rchourglass_iq.cpp.s
-.PHONY : src/rchourglass_iq.s
+src/rc3.s: src/rc3.cpp.s
+.PHONY : src/rc3.s
 
 # target to generate assembly for a file
-src/rchourglass_iq.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/rchourglass_iq.cpp.s
-.PHONY : src/rchourglass_iq.cpp.s
+src/rc3.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/yurlaps_decoder_core.dir/build.make CMakeFiles/yurlaps_decoder_core.dir/src/rc3.cpp.s
+.PHONY : src/rc3.cpp.s
 
 src/rtl.o: src/rtl.cpp.o
 .PHONY : src/rtl.o
@@ -502,6 +496,30 @@ tests/protocol_test.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/protocol_test.dir/build.make CMakeFiles/protocol_test.dir/tests/protocol_test.cpp.s
 .PHONY : tests/protocol_test.cpp.s
 
+tests/rc3_test.o: tests/rc3_test.cpp.o
+.PHONY : tests/rc3_test.o
+
+# target to build an object file
+tests/rc3_test.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rc3_test.dir/build.make CMakeFiles/rc3_test.dir/tests/rc3_test.cpp.o
+.PHONY : tests/rc3_test.cpp.o
+
+tests/rc3_test.i: tests/rc3_test.cpp.i
+.PHONY : tests/rc3_test.i
+
+# target to preprocess a source file
+tests/rc3_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rc3_test.dir/build.make CMakeFiles/rc3_test.dir/tests/rc3_test.cpp.i
+.PHONY : tests/rc3_test.cpp.i
+
+tests/rc3_test.s: tests/rc3_test.cpp.s
+.PHONY : tests/rc3_test.s
+
+# target to generate assembly for a file
+tests/rc3_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rc3_test.dir/build.make CMakeFiles/rc3_test.dir/tests/rc3_test.cpp.s
+.PHONY : tests/rc3_test.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -515,6 +533,7 @@ help:
 	@echo "... iq_test"
 	@echo "... passing_test"
 	@echo "... protocol_test"
+	@echo "... rc3_test"
 	@echo "... yurlaps_decoder_core"
 	@echo "... src/iq.o"
 	@echo "... src/iq.i"
@@ -528,12 +547,9 @@ help:
 	@echo "... src/protocol.o"
 	@echo "... src/protocol.i"
 	@echo "... src/protocol.s"
-	@echo "... src/rchourglass.o"
-	@echo "... src/rchourglass.i"
-	@echo "... src/rchourglass.s"
-	@echo "... src/rchourglass_iq.o"
-	@echo "... src/rchourglass_iq.i"
-	@echo "... src/rchourglass_iq.s"
+	@echo "... src/rc3.o"
+	@echo "... src/rc3.i"
+	@echo "... src/rc3.s"
 	@echo "... src/rtl.o"
 	@echo "... src/rtl.i"
 	@echo "... src/rtl.s"
@@ -552,6 +568,9 @@ help:
 	@echo "... tests/protocol_test.o"
 	@echo "... tests/protocol_test.i"
 	@echo "... tests/protocol_test.s"
+	@echo "... tests/rc3_test.o"
+	@echo "... tests/rc3_test.i"
+	@echo "... tests/rc3_test.s"
 .PHONY : help
 
 

@@ -11,6 +11,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(yurlaps_decoder_core
     src/protocol.cpp
     src/yurlaps.cpp
+    src/rc3.cpp
     src/iq.cpp
     src/passing.cpp
     src/rtl.cpp
@@ -56,3 +57,7 @@ add_test(NAME iq_test COMMAND iq_test)
 add_executable(passing_test tests/passing_test.cpp)
 target_link_libraries(passing_test PRIVATE yurlaps_decoder_core)
 add_test(NAME passing_test COMMAND passing_test)
+
+add_executable(rc3_test tests/rc3_test.cpp)
+target_link_libraries(rc3_test PRIVATE yurlaps_decoder_core)
+add_test(NAME rc3_test COMMAND rc3_test)

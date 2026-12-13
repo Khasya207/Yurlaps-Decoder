@@ -1,8 +1,10 @@
 # YurLaps Decoder
 
 Open decoder for the YurLaps transponder protocol (**YLP-1**), built for an
-RTL-SDR and a 5 MHz loop. Everything here is YurLaps' own work except where
-`PROVENANCE.md` says otherwise. External libraries keep their own licenses.
+RTL-SDR and a 5 MHz loop. It also decodes AMBrc / RC Hourglass transponders
+("RC3") and reports them as `YUL`. Everything here is YurLaps' own work except
+where `PROVENANCE.md` says otherwise. External libraries keep their own
+licenses.
 
 ## Status
 
@@ -24,6 +26,14 @@ This repo has no flashable transponder firmware yet, see `firmware/README.md`.
 - A passing needs at least two valid frames of the same ID within a 40 ms group.
 
 Full details: `docs/YURLAPS-PROTOCOL-DRAFT.md`.
+
+## AMBrc / RC Hourglass
+
+Same frame geometry, marker `0x51E4`, differential BPSK payload with a 24-bit ID
+and an 8-bit status byte behind a K=24 rate-1/2 code. Reported as `YUL` like
+every other transponder; status and validation messages are filtered out.
+Encoder, decoder, beam-search correction and the status blacklist are in
+`decoder-native/src/rc3.cpp`. Notes: `docs/RC3-AMB-NOTES.md`.
 
 ## Layout
 
